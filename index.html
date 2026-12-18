@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page — Pro Admin Control Panel</title>
+    <title>Tournament Admin — Control Panel</title>
     
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -26,8 +26,6 @@
             --text-color: #fff;
             --border-color: rgba(255, 255, 255, 0.08);
         }
-        
-        /* Light Mode Variables */
         body.light-mode {
             --bg: #f4f6f9;
             --card-bg: rgba(0, 0, 0, 0.03);
@@ -47,7 +45,7 @@
             background: var(--card-bg); border: 1px solid var(--border-color);
             border-radius: 20px; padding: 24px; margin-bottom: 20px; backdrop-filter: blur(10px);
         }
-        .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+        .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
         
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 0.8rem; opacity: 0.8; margin-bottom: 6px; font-weight: 600; }
@@ -90,11 +88,7 @@
             background: rgba(128,128,128,0.05); border: 1px solid var(--border-color);
             padding: 14px; border-radius: 14px; margin-bottom: 12px;
         }
-
-        .progress-box {
-            display: none; margin-top: 10px; background: rgba(128,128,128,0.1);
-            border-radius: 10px; overflow: hidden; height: 8px;
-        }
+        .progress-box { display: none; margin-top: 10px; background: rgba(128,128,128,0.1); border-radius: 10px; overflow: hidden; height: 8px; }
         .progress-bar-fill { height: 100%; width: 0%; background: var(--success); transition: width 0.2s; }
 
         .logs-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
@@ -120,7 +114,7 @@
     <div class="container">
         <!-- AUTH SCREEN -->
         <div id="authScreen" class="card auth-screen active" style="max-width: 400px; margin: 100px auto;">
-            <h2 style="text-align: center;"><i class="bi bi-shield-lock-fill"></i> Admin Login</h2>
+            <h2 style="text-align: center; display:block;"><i class="bi bi-shield-lock-fill"></i> Tournament Admin</h2>
             <div class="form-group" style="margin-top: 15px;">
                 <label>Admin Email</label>
                 <input type="email" id="authEmail" class="form-control" placeholder="Enter admin email">
@@ -136,276 +130,139 @@
         <div id="dashboardScreen" class="auth-screen">
             <div class="header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <div>
-                    <h1 id="topAdminTitle"><i class="bi bi-shield-lock-fill"></i> LANDING CONTROL</h1>
-                    <p>Real-Time Pro Admin Panel</p>
+                    <h1 id="topAdminTitle"><i class="bi bi-controller"></i> TOURNAMENT CONTROL</h1>
+                    <p>Free Fire, PUBG &amp; COD App Manager</p>
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center;">
-                    <button class="btn btn-sm btn-warning" onclick="toggleAdminTheme()"><i class="bi bi-moon-stars-fill"></i> Theme</button>
-                    <button class="btn btn-danger btn-sm" onclick="firebase.auth().signOut()"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                    <button class="btn btn-sm btn-warning" onclick="toggleAdminTheme()"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="firebase.auth().signOut()"><i class="bi bi-box-arrow-right"></i></button>
                 </div>
             </div>
 
-            <!-- 1. Real-Time Visitor & Click Analytics -->
+            <!-- 1. Analytics & Click Tracker -->
             <div class="card" style="border-color: var(--primary);">
-                <h2><i class="bi bi-graph-up-arrow"></i> 1. Live Analytics &amp; Click Tracker</h2>
+                <h2><span><i class="bi bi-graph-up-arrow"></i> 1. Live Click Tracker</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('analytics')">Reset</button></h2>
                 <div class="analytics-grid">
-                    <div class="analytic-box">
-                        <span style="font-size:0.8rem; font-weight:700;">Total Page Visits</span>
-                        <h3 id="statVisitsCount">0</h3>
-                    </div>
-                    <div class="analytic-box">
-                        <span style="font-size:0.8rem; font-weight:700;">APK Download Clicks</span>
-                        <h3 id="statDownloadClicksCount">0</h3>
-                    </div>
+                    <div class="analytic-box"><span>Total Visits</span><h3 id="statVisitsCount">0</h3></div>
+                    <div class="analytic-box"><span>APK Downloads</span><h3 id="statDownloadClicksCount">0</h3></div>
                 </div>
-                <button class="btn btn-sm btn-warning" onclick="resetAnalyticsCounters()"><i class="bi bi-arrow-counterclockwise"></i> Reset Analytics Data</button>
             </div>
 
-            <!-- 2. Scrolling News / Notice Ticker -->
+            <!-- 2. Notice Ticker -->
             <div class="card">
-                <h2><i class="bi bi-megaphone-fill"></i> 2. Live Scrolling Notice / News Ticker</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showNotice">
-                    <label for="showNotice">Enable Scrolling News Bar on Landing Page</label>
-                </div>
-                <div class="form-group">
-                    <label>Announcement / Tournament Notice Text</label>
-                    <input type="text" id="noticeText" class="form-control" placeholder="Enter notice text to scroll on top">
-                </div>
+                <h2><span><i class="bi bi-megaphone-fill"></i> 2. Live Notice Bar</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('notice')">Reset</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showNotice"><label for="showNotice">Enable Scrolling News Bar</label></div>
+                <div class="form-group"><label>Tournament Notice Text</label><input type="text" id="noticeText" class="form-control" placeholder="e.g. Free Fire Room ID available at 8 PM"></div>
             </div>
 
-            <!-- 3. Popup Notice / Special Offer Modal Manager -->
+            <!-- 3. Popup Notice Modal -->
             <div class="card" style="border-color: var(--warning);">
-                <h2><i class="bi bi-bell-fill"></i> 3. Entry Popup Notice / Offer Banner</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showPopupNotice">
-                    <label for="showPopupNotice">Enable Popup Modal When Visitors Open Page</label>
-                </div>
-                <div class="form-group">
-                    <label>Popup Modal Title</label>
-                    <input type="text" id="popupTitle" class="form-control" placeholder="e.g. Special Update / Important Notice">
-                </div>
-                <div class="form-group">
-                    <label>Popup Modal Message Description</label>
-                    <textarea id="popupDesc" class="form-control" placeholder="Enter full announcement details here..."></textarea>
-                </div>
+                <h2><span><i class="bi bi-bell-fill"></i> 3. Popup Notice Banner</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('popup')">Reset</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showPopupNotice"><label for="showPopupNotice">Enable Popup Modal on Entry</label></div>
+                <div class="form-group"><label>Popup Title</label><input type="text" id="popupTitle" class="form-control" placeholder="e.g. Special Tournament Alert"></div>
+                <div class="form-group"><label>Popup Message</label><textarea id="popupDesc" class="form-control"></textarea></div>
             </div>
 
-            <!-- 4. Branding & Theme Settings -->
+            <!-- 4. Branding & Theme -->
             <div class="card">
-                <h2><i class="bi bi-palette-fill"></i> 4. Branding &amp; Theme Settings</h2>
-                <div class="form-group">
-                    <label>App / Platform Main Title</label>
-                    <input type="text" id="appTitle" class="form-control" placeholder="e.g. KHELTRIX">
-                </div>
-                <div class="form-group">
-                    <label>Hero Subtitle / Tagline</label>
-                    <input type="text" id="appSubtitle" class="form-control" placeholder="e.g. Start Your Battle Today.">
-                </div>
-                <div class="form-group">
-                    <label>Primary Theme Color</label>
-                    <input type="color" id="primaryColor" class="form-control" value="#00aaff">
-                </div>
-                <div class="form-group">
-                    <label>Secondary / Accent Color</label>
-                    <input type="color" id="accentColor" class="form-control" value="#bd00ff">
-                </div>
-                <div class="form-group">
-                    <label>Upload App Logo (PNG/JPG)</label>
-                    <input type="file" id="logoFile" class="form-control" accept="image/*" onchange="previewFile(this, 'logoPreview')">
-                    <img id="logoPreview" class="preview-img">
-                </div>
+                <h2><span><i class="bi bi-palette-fill"></i> 4. Branding &amp; Theme</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('branding')">Reset</button></h2>
+                <div class="form-group"><label>App / Tournament Title</label><input type="text" id="appTitle" class="form-control" placeholder="e.g. BATTLE ARENA ESPORTS"></div>
+                <div class="form-group"><label>Hero Subtitle</label><input type="text" id="appSubtitle" class="form-control" placeholder="e.g. Play Free Fire & PUBG Tournaments"></div>
+                <div class="form-group"><label>Primary Color</label><input type="color" id="primaryColor" class="form-control" value="#00aaff"></div>
+                <div class="form-group"><label>Accent Color</label><input type="color" id="accentColor" class="form-control" value="#bd00ff"></div>
+                <div class="form-group"><label>Upload App Logo</label><input type="file" id="logoFile" class="form-control" accept="image/*" onchange="previewFile(this, 'logoPreview')"><img id="logoPreview" class="preview-img"></div>
             </div>
 
-            <!-- 5. Video Tutorial / Trailer Settings -->
+            <!-- 5. Video Trailer -->
             <div class="card">
-                <h2><i class="bi bi-play-btn-fill"></i> 5. Video Tutorial &amp; Gameplay Trailer</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showVideo">
-                    <label for="showVideo">Show Video Section on Landing Page</label>
-                </div>
-                <div class="form-group">
-                    <label>YouTube Link or Direct Video URL (MP4)</label>
-                    <input type="text" id="videoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
-                </div>
-                <div class="form-group">
-                    <label>Video Caption / Banner Text</label>
-                    <input type="text" id="videoCaption" class="form-control" placeholder="e.g. Watch How to Download &amp; Play">
-                </div>
+                <h2><span><i class="bi bi-play-btn-fill"></i> 5. Video Tutorial / Trailer</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('video')">Reset</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showVideo"><label for="showVideo">Show Video Section</label></div>
+                <div class="form-group"><label>YouTube / MP4 URL</label><input type="text" id="videoUrl" class="form-control"></div>
+                <div class="form-group"><label>Video Caption</label><input type="text" id="videoCaption" class="form-control"></div>
             </div>
 
-            <!-- 6. APK Version Control & Downloads -->
+            <!-- 6. APK Download -->
             <div class="card" style="border-color: var(--primary);">
-                <h2><i class="bi bi-cloud-arrow-down-fill"></i> 6. APK Download Link &amp; Version Management</h2>
-                <div class="form-group">
-                    <label>Direct APK Download Link</label>
-                    <input type="text" id="apkUrlInput" class="form-control" placeholder="https://...">
-                </div>
-                <div class="form-group" style="margin-top: 15px;">
-                    <label>Or Upload APK File (.apk) to Storage</label>
-                    <input type="file" id="apkFile" class="form-control" accept=".apk">
-                    <div class="progress-box" id="apkProgressBox"><div class="progress-bar-fill" id="apkProgressBar"></div></div>
-                    <small id="apkStatus" style="color: var(--success); font-size: 0.75rem; display: none; margin-top: 6px;"></small>
-                </div>
+                <h2><span><i class="bi bi-cloud-arrow-down-fill"></i> 6. APK Version &amp; Download</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('apk')">Reset</button></h2>
+                <div class="form-group"><label>Direct APK Link</label><input type="text" id="apkUrlInput" class="form-control"></div>
+                <div class="form-group"><label>Or Upload APK File</label><input type="file" id="apkFile" class="form-control" accept=".apk"><div class="progress-box" id="apkProgressBox"><div class="progress-bar-fill" id="apkProgressBar"></div></div><small id="apkStatus" style="color: var(--success); display: none; margin-top: 6px;"></small></div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px;">
-                    <div class="form-group">
-                        <label>APK Version Tag</label>
-                        <input type="text" id="apkVersion" class="form-control" placeholder="e.g. v2.5.0">
-                    </div>
-                    <div class="form-group">
-                        <label>APK File Size</label>
-                        <input type="text" id="apkSize" class="form-control" placeholder="e.g. 48 MB">
-                    </div>
+                    <div class="form-group"><label>Version Tag</label><input type="text" id="apkVersion" class="form-control" placeholder="v3.1.0"></div>
+                    <div class="form-group"><label>File Size</label><input type="text" id="apkSize" class="form-control" placeholder="55 MB"></div>
                 </div>
-                <div class="form-group">
-                    <label>Official Website URL</label>
-                    <input type="text" id="webLink" class="form-control" placeholder="https://...">
-                </div>
-                <div class="form-group">
-                    <label>Developer Telegram / Support Link</label>
-                    <input type="text" id="devLink" class="form-control" placeholder="https://t.me/...">
-                </div>
+                <div class="form-group"><label>Official Website URL</label><input type="text" id="webLink" class="form-control"></div>
+                <div class="form-group"><label>Developer Telegram Link</label><input type="text" id="devLink" class="form-control"></div>
             </div>
 
-            <!-- 7. Floating Live Chat Widget Control -->
+            <!-- 7. Floating Chat -->
             <div class="card" style="border-color: #25D366;">
-                <h2><i class="bi bi-chat-dots-fill" style="color:#25D366;"></i> 7. Floating Live Chat Support Widget</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showFloatingChat">
-                    <label for="showFloatingChat">Enable Floating Live Chat Widget</label>
-                </div>
-                <div class="form-group">
-                    <label>Support Channel Platform</label>
-                    <select id="floatingChatType" class="form-control">
-                        <option value="whatsapp">WhatsApp Support</option>
-                        <option value="telegram">Telegram Support</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Direct Chat URL / Link</label>
-                    <input type="text" id="floatingChatUrl" class="form-control" placeholder="https://wa.me/...">
-                </div>
+                <h2><span><i class="bi bi-chat-dots-fill" style="color:#25D366;"></i> 7. Floating Support Widget</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('chat')">Reset</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showFloatingChat"><label for="showFloatingChat">Enable Floating Chat</label></div>
+                <div class="form-group"><label>Platform</label><select id="floatingChatType" class="form-control"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option></select></div>
+                <div class="form-group"><label>Chat URL</label><input type="text" id="floatingChatUrl" class="form-control"></div>
             </div>
 
-            <!-- 8. Phone Screenshots Slider -->
+            <!-- 8. Screenshots -->
             <div class="card">
-                <h2><i class="bi bi-phone-fill"></i> 8. App Screenshots Slider</h2>
-                <div class="form-group">
-                    <label>Select Screenshots (Multiple Images)</label>
-                    <input type="file" id="screenFiles" class="form-control" accept="image/*" multiple>
-                    <small id="screenStatus" style="color: var(--primary); font-size: 0.75rem; display: none; margin-top: 4px;"></small>
-                </div>
+                <h2><span><i class="bi bi-phone-fill"></i> 8. Game Screenshots Slider</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('screenshots')">Reset</button></h2>
+                <div class="form-group"><label>Select Images (Multiple)</label><input type="file" id="screenFiles" class="form-control" accept="image/*" multiple><small id="screenStatus" style="color: var(--primary); display: none; margin-top: 4px;"></small></div>
             </div>
 
-            <!-- 9. Bento Statistics Numbers -->
+            <!-- 9. Bento Stats -->
             <div class="card">
-                <h2><i class="bi bi-bar-chart-fill"></i> 9. Bento Statistics Counter Numbers</h2>
-                <div class="form-group">
-                    <label>Total Community Downloads Counter</label>
-                    <input type="number" id="statDownloads" class="form-control" placeholder="Enter download count">
-                </div>
-                <div class="form-group">
-                    <label>Active Players Count</label>
-                    <input type="number" id="statPlayers" class="form-control" placeholder="Enter active players count">
-                </div>
-                <div class="form-group">
-                    <label>Trust Likes Count</label>
-                    <input type="number" id="statLikes" class="form-control" placeholder="Enter likes count">
-                </div>
+                <h2><span><i class="bi bi-bar-chart-fill"></i> 9. Bento Statistics Numbers</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('stats')">Reset</button></h2>
+                <div class="form-group"><label>Total Community Downloads</label><input type="number" id="statDownloads" class="form-control"></div>
+                <div class="form-group"><label>Active Tournament Players</label><input type="number" id="statPlayers" class="form-control"></div>
+                <div class="form-group"><label>Trust Likes Count</label><input type="number" id="statLikes" class="form-control"></div>
             </div>
 
-            <!-- 10. Payment Proofs Manager -->
+            <!-- 10. Payment Proofs -->
             <div class="card" style="border-color: var(--success);">
-                <h2><i class="bi bi-patch-check-fill" style="color:var(--success);"></i> 10. Verified Payment Proofs Manager</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showProofs">
-                    <label for="showProofs">Display Payment Proofs Section on Landing Page</label>
-                </div>
-                <div class="form-group">
-                    <label>Upload Payment Proof Screenshots (Multiple Images)</label>
-                    <input type="file" id="proofFiles" class="form-control" accept="image/*" multiple>
-                    <small id="proofStatus" style="color: var(--success); font-size: 0.75rem; display: none; margin-top: 4px;"></small>
-                </div>
+                <h2><span><i class="bi bi-patch-check-fill" style="color:var(--success);"></i> 10. Verified Payment Proofs</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('proofs')">Reset</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showProofs"><label for="showProofs">Display Payment Proofs Section</label></div>
+                <div class="form-group"><label>Upload Proof Screenshots (Multiple)</label><input type="file" id="proofFiles" class="form-control" accept="image/*" multiple><small id="proofStatus" style="color: var(--success); display: none; margin-top: 4px;"></small></div>
             </div>
 
-            <!-- 11. Core Features Dynamic Builder with Reorder -->
+            <!-- 11. Core Features -->
             <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <h2 style="margin:0;"><i class="bi bi-grid-1x2-fill"></i> 11. Core Features Manager</h2>
-                    <button class="btn btn-sm btn-primary" onclick="addNewFeature()"><i class="bi bi-plus-circle"></i> Add Feature</button>
-                </div>
+                <h2><span><i class="bi bi-grid-1x2-fill"></i> 11. Core Features Manager</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('features')">Reset All</button></h2>
+                <button class="btn btn-sm btn-primary" style="margin-bottom:15px;" onclick="addNewFeature()"><i class="bi bi-plus-circle"></i> Add Feature</button>
                 <div id="featuresEditorContainer"></div>
             </div>
 
-            <!-- 12. FAQ Manager with Reorder -->
+            <!-- 12. FAQ -->
             <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <h2 style="margin:0;"><i class="bi bi-question-circle-fill"></i> 12. FAQ Accordion Manager</h2>
-                    <button class="btn btn-sm btn-primary" onclick="addNewFaqItem()"><i class="bi bi-plus-circle"></i> Add FAQ</button>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="showFaq">
-                    <label for="showFaq">Show FAQ Section on Landing Page</label>
-                </div>
+                <h2><span><i class="bi bi-question-circle-fill"></i> 12. FAQ Manager</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('faq')">Reset All</button></h2>
+                <div class="checkbox-group"><input type="checkbox" id="showFaq"><label for="showFaq">Show FAQ Section</label></div>
+                <button class="btn btn-sm btn-primary" style="margin-bottom:15px;" onclick="addNewFaqItem()"><i class="bi bi-plus-circle"></i> Add FAQ</button>
                 <div id="faqEditorContainer"></div>
             </div>
 
-            <!-- 13. Footer Settings -->
+            <!-- 13. Footer -->
             <div class="card">
-                <h2><i class="bi bi-c-circle-fill"></i> 13. Footer &amp; Copyright Notice</h2>
-                <div class="form-group">
-                    <label>Footer Motivational Banner Text</label>
-                    <input type="text" id="footerText" class="form-control" placeholder="Banner text">
-                </div>
-                <div class="form-group">
-                    <label>Footer Copyright Notice</label>
-                    <input type="text" id="footerCopy" class="form-control" placeholder="Copyright notice">
-                </div>
+                <h2><span><i class="bi bi-c-circle-fill"></i> 13. Footer Notice</span> <button class="btn btn-sm btn-danger" onclick="resetSectionData('footer')">Reset</button></h2>
+                <div class="form-group"><label>Motivational Banner Text</label><input type="text" id="footerText" class="form-control"></div>
+                <div class="form-group"><label>Copyright Notice</label><input type="text" id="footerCopy" class="form-control"></div>
             </div>
 
-            <!-- 14. Admin Security & Password Change -->
+            <!-- 14. Admin Security -->
             <div class="card" style="border-color: var(--danger);">
-                <h2><i class="bi bi-key-fill"></i> 14. Change Admin Password</h2>
-                <div class="form-group">
-                    <label>New Password</label>
-                    <input type="password" id="newAdminPass" class="form-control" placeholder="Enter new password (min 6 chars)">
-                </div>
-                <button class="btn btn-danger btn-sm" onclick="changeAdminPassword()"><i class="bi bi-shield-fill-check"></i> Update Password</button>
+                <h2><span><i class="bi bi-key-fill"></i> 14. Change Password</span></h2>
+                <div class="form-group"><label>New Password</label><input type="password" id="newAdminPass" class="form-control" placeholder="Min 6 characters"></div>
+                <button class="btn btn-danger btn-sm" onclick="changeAdminPassword()">Update Password</button>
             </div>
 
-            <!-- 15. Database Backup & Restore -->
+            <!-- 15. Backup & Restore -->
             <div class="card" style="border-color: var(--warning);">
-                <h2><i class="bi bi-database-exclamation"></i> 15. Database Backup &amp; Restore (JSON)</h2>
-                <div class="form-group">
-                    <button class="btn btn-warning" onclick="downloadJSONBackup()"><i class="bi bi-download"></i> Export JSON Backup</button>
-                </div>
-                <div class="form-group" style="margin-top: 15px;">
-                    <label>Restore from JSON Backup</label>
-                    <input type="file" id="jsonRestoreFile" class="form-control" accept=".json" style="margin-bottom: 10px;">
-                    <button class="btn btn-danger" onclick="restoreJSONBackup()"><i class="bi bi-upload"></i> Restore Database</button>
-                </div>
+                <h2><span><i class="bi bi-database-exclamation"></i> 15. JSON Backup &amp; Restore</span></h2>
+                <div class="form-group"><button class="btn btn-warning" onclick="downloadJSONBackup()"><i class="bi bi-download"></i> Export JSON Backup</button></div>
+                <div class="form-group" style="margin-top: 15px;"><label>Restore from JSON Backup</label><input type="file" id="jsonRestoreFile" class="form-control" accept=".json" style="margin-bottom: 10px;"><button class="btn btn-danger" onclick="restoreJSONBackup()"><i class="bi bi-upload"></i> Restore Database</button></div>
             </div>
 
-            <!-- 16. Admin Activity Log -->
+            <!-- 16. Logs -->
             <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <h2 style="margin:0;"><i class="bi bi-clock-history"></i> 16. Activity Audit Trail</h2>
-                    <button class="btn btn-sm btn-danger" onclick="clearActivityLogs()"><i class="bi bi-trash3"></i> Clear Logs</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table class="logs-table">
-                        <thead>
-                            <tr>
-                                <th>Timestamp</th>
-                                <th>Admin User</th>
-                                <th>Action Taken</th>
-                            </tr>
-                        </thead>
-                        <tbody id="logsTableBody">
-                            <tr><td colspan="3" style="text-align:center; color:#777;">Loading audit logs...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h2><span><i class="bi bi-clock-history"></i> 16. Audit Logs</span> <button class="btn btn-sm btn-danger" onclick="clearActivityLogs()">Clear</button></h2>
+                <div style="overflow-x:auto;"><table class="logs-table"><thead><tr><th>Timestamp</th><th>Admin</th><th>Action</th></tr></thead><tbody id="logsTableBody"><tr><td colspan="3" style="text-align:center; color:#777;">Loading...</td></tr></tbody></table></div>
             </div>
 
             <button id="saveBtn" class="btn btn-success" onclick="uploadAndSaveData()"><i class="bi bi-cloud-upload-fill"></i> Save &amp; Publish All Changes</button>
@@ -438,15 +295,11 @@
         let existingApkUrl = '';
         let existingLogoUrl = '';
 
-        // Admin Theme Toggle
         function toggleAdminTheme() {
             document.body.classList.toggle('light-mode');
-            const isLight = document.body.classList.contains('light-mode');
-            localStorage.setItem('admin_theme', isLight ? 'light' : 'dark');
+            localStorage.setItem('admin_theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
         }
-        if(localStorage.getItem('admin_theme') === 'light') {
-            document.body.classList.add('light-mode');
-        }
+        if(localStorage.getItem('admin_theme') === 'light') document.body.classList.add('light-mode');
 
         firebase.auth().onAuthStateChanged((user) => {
             if (user) {
@@ -465,61 +318,32 @@
             const email = document.getElementById('authEmail').value.trim();
             const pass = document.getElementById('authPassword').value.trim();
             if(!email || !pass) { showToast("Enter email and password!", true); return; }
-
             const btn = document.getElementById('authBtn');
             btn.classList.add('loading');
-
             firebase.auth().signInWithEmailAndPassword(email, pass)
             .then(() => logAction("Admin Logged In"))
-            .catch(err => {
-                showToast("Login failed: " + err.message, true);
-                btn.classList.remove('loading');
-            });
+            .catch(err => { showToast("Login failed: " + err.message, true); btn.classList.remove('loading'); });
         }
 
         function changeAdminPassword() {
             const newPass = document.getElementById('newAdminPass').value.trim();
-            if(!newPass || newPass.length < 6) {
-                showToast("Password must be at least 6 characters!", true);
-                return;
-            }
-            const user = firebase.auth().currentUser;
-            if(user) {
-                user.updatePassword(newPass).then(() => {
-                    showToast("Admin password updated successfully!");
-                    document.getElementById('newAdminPass').value = "";
-                    logAction("Changed admin password");
-                }).catch(err => {
-                    showToast("Error: " + err.message, true);
-                });
-            }
+            if(!newPass || newPass.length < 6) { showToast("Password min 6 chars!", true); return; }
+            firebase.auth().currentUser.updatePassword(newPass).then(() => {
+                showToast("Password updated!"); document.getElementById('newAdminPass').value = ""; logAction("Changed password");
+            }).catch(err => showToast("Error: " + err.message, true));
         }
 
         function logAction(actionText) {
             const user = firebase.auth().currentUser;
-            logsRef.push({
-                admin: user ? user.email : 'Admin',
-                action: actionText,
-                timestamp: Date.now()
-            });
+            logsRef.push({ admin: user ? user.email : 'Admin', action: actionText, timestamp: Date.now() });
         }
 
         function listenToActivityLogs() {
             logsRef.limitToLast(20).on('value', (snap) => {
                 const tbody = document.getElementById('logsTableBody');
                 const val = snap.val();
-                if(!val) {
-                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#777;">No activity logs recorded yet.</td></tr>';
-                    return;
-                }
-                const logs = Object.values(val).reverse();
-                tbody.innerHTML = logs.map(l => `
-                    <tr>
-                        <td style="white-space:nowrap; opacity:0.7;">${new Date(l.timestamp).toLocaleString()}</td>
-                        <td style="color:var(--primary); font-weight:700;">${l.admin}</td>
-                        <td>${l.action}</td>
-                    </tr>
-                `).join('');
+                if(!val) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">No logs.</td></tr>'; return; }
+                tbody.innerHTML = Object.values(val).reverse().map(l => `<tr><td>${new Date(l.timestamp).toLocaleString()}</td><td style="color:var(--primary);">${l.admin}</td><td>${l.action}</td></tr>`).join('');
             });
         }
 
@@ -531,17 +355,34 @@
             });
         }
 
-        function resetAnalyticsCounters() {
-            if(!confirm("Reset analytics counters to zero?")) return;
-            dbRef.child('analytics').set({ visits: 0, downloadClicks: 0 }).then(() => {
-                showToast("Analytics counters reset!");
-                logAction("Reset analytics counters");
-            });
+        function clearActivityLogs() {
+            if(!confirm("Clear logs?")) return;
+            logsRef.remove().then(() => showToast("Logs cleared!"));
         }
 
-        function clearActivityLogs() {
-            if(!confirm("Clear all activity logs?")) return;
-            logsRef.remove().then(() => showToast("Logs cleared!"));
+        // Individual Section Reset Function
+        function resetSectionData(section) {
+            if(!confirm(`Reset "${section}" section to default?`)) return;
+            let updates = {};
+            if(section === 'analytics') updates = { 'analytics': { visits: 0, downloadClicks: 0 } };
+            else if(section === 'notice') updates = { showNotice: false, noticeText: "" };
+            else if(section === 'popup') updates = { showPopupNotice: false, popupTitle: "", popupDesc: "" };
+            else if(section === 'branding') updates = { appTitle: "", appSubtitle: "", primaryColor: "#00aaff", accentColor: "#bd00ff", logoUrl: "" };
+            else if(section === 'video') updates = { showVideo: false, videoUrl: "", videoCaption: "" };
+            else if(section === 'apk') updates = { apkUrl: "", apkVersion: "", apkSize: "", webLink: "", devLink: "" };
+            else if(section === 'chat') updates = { showFloatingChat: false, floatingChatUrl: "" };
+            else if(section === 'screenshots') updates = { screenshots: [] };
+            else if(section === 'stats') updates = { statDownloads: "", statPlayers: "", statLikes: "" };
+            else if(section === 'proofs') updates = { showProofs: false, proofImages: [] };
+            else if(section === 'features') { updates = { features: [] }; currentFeatures = []; renderFeatureInputs(); }
+            else if(section === 'faq') { updates = { showFaq: false, faqs: [] }; currentFaqs = []; renderFaqInputs(); }
+            else if(section === 'footer') updates = { footerText: "", footerCopy: "" };
+
+            dbRef.update(updates).then(() => {
+                loadExistingData();
+                showToast(`Section "${section}" reset successfully!`);
+                logAction(`Reset section: ${section}`);
+            }).catch(err => showToast("Error: " + err.message, true));
         }
 
         function previewFile(input, previewId) {
@@ -559,39 +400,32 @@
 
         function compressImage(file, maxWidth = 900, quality = 0.75) {
             return new Promise((resolve, reject) => {
-                if (!file.type.startsWith('image/')) return reject(new Error('File is not an image'));
+                if (!file || !file.type.startsWith('image/')) return reject(new Error('Invalid image file'));
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         let width = img.width, height = img.height;
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
+                        if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+                        canvas.width = width; canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
-                    img.onerror = reject;
+                    img.onerror = () => reject(new Error('Image load failed'));
                     img.src = e.target.result;
                 };
-                reader.onerror = reject;
+                reader.onerror = () => reject(new Error('File read failed'));
                 reader.readAsDataURL(file);
             });
         }
 
-        // Feature Reorder & Manager
+        // Features Manager
         function renderFeatureInputs() {
             const container = document.getElementById('featuresEditorContainer');
             if(!container) return;
-            if(currentFeatures.length === 0) {
-                container.innerHTML = '<p style="color:#888; font-size:0.85rem;">No features added yet.</p>';
-                return;
-            }
+            if(currentFeatures.length === 0) { container.innerHTML = '<p style="color:#888; font-size:0.85rem;">No features.</p>'; return; }
             container.innerHTML = '';
             currentFeatures.forEach((feat, index) => {
                 container.innerHTML += `
@@ -599,103 +433,83 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:0.8rem; font-weight:800; color:var(--primary);">Feature #${index+1}</span>
                             <div style="display:flex; gap:6px;">
-                                ${index > 0 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px; font-size:0.7rem;" onclick="moveFeature(${index}, -1)"><i class="bi bi-arrow-up"></i></button>` : ''}
-                                ${index < currentFeatures.length - 1 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px; font-size:0.7rem;" onclick="moveFeature(${index}, 1)"><i class="bi bi-arrow-down"></i></button>` : ''}
-                                <button class="btn btn-sm btn-danger" style="padding:2px 6px; font-size:0.7rem;" onclick="removeFeatureItem(${index})"><i class="bi bi-trash"></i></button>
+                                ${index > 0 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px;" onclick="moveFeature(${index}, -1)"><i class="bi bi-arrow-up"></i></button>` : ''}
+                                ${index < currentFeatures.length - 1 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px;" onclick="moveFeature(${index}, 1)"><i class="bi bi-arrow-down"></i></button>` : ''}
+                                <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="removeFeatureItem(${index})"><i class="bi bi-trash"></i></button>
                             </div>
                         </div>
-                        <div class="form-group"><input type="text" id="featTitle_${index}" class="form-control" value="${feat.title || ''}" placeholder="Feature Title"></div>
-                        <div class="form-group" style="margin-bottom:0;"><textarea id="featDesc_${index}" class="form-control" style="height:55px;" placeholder="Description">${feat.desc || ''}</textarea></div>
+                        <div class="form-group"><input type="text" id="featTitle_${index}" class="form-control" value="${feat.title || ''}" placeholder="Title"></div>
+                        <div class="form-group" style="margin-bottom:0;"><textarea id="featDesc_${index}" class="form-control" style="height:50px;" placeholder="Description">${feat.desc || ''}</textarea></div>
                     </div>
                 `;
             });
         }
-
         function addNewFeature() { currentFeatures.push({ title: "", desc: "" }); renderFeatureInputs(); }
         function removeFeatureItem(idx) { currentFeatures.splice(idx, 1); renderFeatureInputs(); }
-        function moveFeature(idx, direction) {
-            syncFeatureValues();
-            const target = idx + direction;
+        function moveFeature(idx, dir) {
+            syncFeatureValues(); const target = idx + dir;
             if (target < 0 || target >= currentFeatures.length) return;
-            const temp = currentFeatures[idx];
-            currentFeatures[idx] = currentFeatures[target];
-            currentFeatures[target] = temp;
+            const temp = currentFeatures[idx]; currentFeatures[idx] = currentFeatures[target]; currentFeatures[target] = temp;
             renderFeatureInputs();
         }
         function syncFeatureValues() {
-            currentFeatures.forEach((feat, index) => {
-                const t = document.getElementById(`featTitle_${index}`);
-                const d = document.getElementById(`featDesc_${index}`);
-                if(t) feat.title = t.value;
-                if(d) feat.desc = d.value;
+            currentFeatures.forEach((f, i) => {
+                const t = document.getElementById(`featTitle_${i}`), d = document.getElementById(`featDesc_${i}`);
+                if(t) f.title = t.value; if(d) f.desc = d.value;
             });
         }
 
-        // FAQ Reorder & Manager
+        // FAQ Manager
         function renderFaqInputs() {
             const container = document.getElementById('faqEditorContainer');
             if(!container) return;
-            if(currentFaqs.length === 0) {
-                container.innerHTML = '<p style="color:#888; font-size:0.85rem;">No FAQs added yet.</p>';
-                return;
-            }
+            if(currentFaqs.length === 0) { container.innerHTML = '<p style="color:#888; font-size:0.85rem;">No FAQs.</p>'; return; }
             container.innerHTML = '';
             currentFaqs.forEach((faq, index) => {
                 container.innerHTML += `
                     <div class="dynamic-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <span style="font-size:0.8rem; font-weight:800; color:var(--primary);">Question #${index+1}</span>
+                            <span style="font-size:0.8rem; font-weight:800; color:var(--primary);">FAQ #${index+1}</span>
                             <div style="display:flex; gap:6px;">
-                                ${index > 0 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px; font-size:0.7rem;" onclick="moveFaq(${index}, -1)"><i class="bi bi-arrow-up"></i></button>` : ''}
-                                ${index < currentFaqs.length - 1 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px; font-size:0.7rem;" onclick="moveFaq(${index}, 1)"><i class="bi bi-arrow-down"></i></button>` : ''}
-                                <button class="btn btn-sm btn-danger" style="padding:2px 6px; font-size:0.7rem;" onclick="removeFaqItem(${index})"><i class="bi bi-trash"></i></button>
+                                ${index > 0 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px;" onclick="moveFaq(${index}, -1)"><i class="bi bi-arrow-up"></i></button>` : ''}
+                                ${index < currentFaqs.length - 1 ? `<button class="btn btn-sm btn-warning" style="padding:2px 6px;" onclick="moveFaq(${index}, 1)"><i class="bi bi-arrow-down"></i></button>` : ''}
+                                <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="removeFaqItem(${index})"><i class="bi bi-trash"></i></button>
                             </div>
                         </div>
                         <div class="form-group"><input type="text" id="faqQ_${index}" class="form-control" value="${faq.q || ''}" placeholder="Question"></div>
-                        <div class="form-group" style="margin-bottom:0;"><textarea id="faqA_${index}" class="form-control" style="height:55px;" placeholder="Answer">${faq.a || ''}</textarea></div>
+                        <div class="form-group" style="margin-bottom:0;"><textarea id="faqA_${index}" class="form-control" style="height:50px;" placeholder="Answer">${faq.a || ''}</textarea></div>
                     </div>
                 `;
             });
         }
-
         function addNewFaqItem() { currentFaqs.push({ q: "", a: "" }); renderFaqInputs(); }
         function removeFaqItem(idx) { currentFaqs.splice(idx, 1); renderFaqInputs(); }
-        function moveFaq(idx, direction) {
-            syncFaqValues();
-            const target = idx + direction;
+        function moveFaq(idx, dir) {
+            syncFaqValues(); const target = idx + dir;
             if (target < 0 || target >= currentFaqs.length) return;
-            const temp = currentFaqs[idx];
-            currentFaqs[idx] = currentFaqs[target];
-            currentFaqs[target] = temp;
+            const temp = currentFaqs[idx]; currentFaqs[idx] = currentFaqs[target]; currentFaqs[target] = temp;
             renderFaqInputs();
         }
         function syncFaqValues() {
-            currentFaqs.forEach((faq, index) => {
-                const q = document.getElementById(`faqQ_${index}`);
-                const a = document.getElementById(`faqA_${index}`);
-                if(q) faq.q = q.value;
-                if(a) faq.a = a.value;
+            currentFaqs.forEach((f, i) => {
+                const q = document.getElementById(`faqQ_${i}`), a = document.getElementById(`faqA_${i}`);
+                if(q) f.q = q.value; if(a) f.a = a.value;
             });
         }
 
         function loadExistingData() {
             dbRef.once('value').then(snap => {
                 const data = snap.val() || {};
-                
                 document.getElementById('showNotice').checked = !!data.showNotice;
                 document.getElementById('noticeText').value = data.noticeText || "";
-
                 document.getElementById('showPopupNotice').checked = !!data.showPopupNotice;
                 document.getElementById('popupTitle').value = data.popupTitle || "";
                 document.getElementById('popupDesc').value = data.popupDesc || "";
-
                 document.getElementById('appTitle').value = data.appTitle || "";
                 if(data.appTitle) document.getElementById('topAdminTitle').innerText = data.appTitle.toUpperCase() + ' ADMIN';
-
                 document.getElementById('appSubtitle').value = data.appSubtitle || "";
                 document.getElementById('primaryColor').value = data.primaryColor || "#00aaff";
                 document.getElementById('accentColor').value = data.accentColor || "#bd00ff";
-                
                 document.getElementById('showVideo').checked = !!data.showVideo;
                 document.getElementById('videoUrl').value = data.videoUrl || "";
                 document.getElementById('videoCaption').value = data.videoCaption || "";
@@ -707,12 +521,6 @@
                 document.getElementById('webLink').value = data.webLink || "";
                 document.getElementById('devLink').value = data.devLink || "";
 
-                if(existingApkUrl) {
-                    const s = document.getElementById('apkStatus');
-                    s.style.display = 'block';
-                    s.innerText = 'APK link active in Database.';
-                }
-
                 document.getElementById('showFloatingChat').checked = !!data.showFloatingChat;
                 document.getElementById('floatingChatType').value = data.floatingChatType || "whatsapp";
                 document.getElementById('floatingChatUrl').value = data.floatingChatUrl || "";
@@ -722,35 +530,18 @@
                 document.getElementById('statLikes').value = data.statLikes || "";
 
                 document.getElementById('showProofs').checked = !!data.showProofs;
+                document.getElementById('showFaq').checked = !!data.showFaq;
 
                 currentFeatures = Array.isArray(data.features) ? data.features : [];
                 renderFeatureInputs();
-
                 currentFaqs = Array.isArray(data.faqs) ? data.faqs : [];
-                document.getElementById('showFaq').checked = !!data.showFaq;
                 renderFaqInputs();
 
                 document.getElementById('footerText').value = data.footerText || "";
                 document.getElementById('footerCopy').value = data.footerCopy || "";
 
                 existingLogoUrl = data.logoUrl || '';
-                if(existingLogoUrl) {
-                    const img = document.getElementById('logoPreview');
-                    img.src = existingLogoUrl;
-                    img.style.display = 'block';
-                }
-
-                existingScreenshots = Array.isArray(data.screenshots) ? data.screenshots : [];
-                if(existingScreenshots.length > 0) {
-                    document.getElementById('screenStatus').style.display = 'block';
-                    document.getElementById('screenStatus').innerText = `${existingScreenshots.length} screenshots saved.`;
-                }
-
-                existingProofs = Array.isArray(data.proofImages) ? data.proofImages : [];
-                if(existingProofs.length > 0) {
-                    document.getElementById('proofStatus').style.display = 'block';
-                    document.getElementById('proofStatus').innerText = `${existingProofs.length} payment proofs saved.`;
-                }
+                if(existingLogoUrl) { const img = document.getElementById('logoPreview'); img.src = existingLogoUrl; img.style.display = 'block'; }
             });
         }
 
@@ -759,25 +550,18 @@
                 const progressBox = document.getElementById('apkProgressBox');
                 const progressBar = document.getElementById('apkProgressBar');
                 const statusText = document.getElementById('apkStatus');
-
-                progressBox.style.display = 'block';
-                statusText.style.display = 'block';
-                statusText.innerText = "Uploading APK to Storage...";
+                progressBox.style.display = 'block'; statusText.style.display = 'block';
+                statusText.innerText = "Uploading APK...";
 
                 const fileRef = storage.ref(`apks/${Date.now()}_${file.name}`);
                 const uploadTask = fileRef.put(file);
 
                 uploadTask.on('state_changed',
-                    (snapshot) => {
-                        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                        progressBar.style.width = progress + '%';
-                        statusText.innerText = `Uploading APK: ${Math.round(progress)}%`;
-                    },
-                    (error) => { progressBox.style.display = 'none'; reject(error); },
+                    (snap) => { progressBar.style.width = ((snap.bytesTransferred / snap.totalBytes) * 100) + '%'; },
+                    (err) => { progressBox.style.display = 'none'; reject(err); },
                     () => {
                         uploadTask.snapshot.ref.getDownloadURL().then((url) => {
-                            progressBox.style.display = 'none';
-                            statusText.innerText = 'APK uploaded successfully!';
+                            progressBox.style.display = 'none'; statusText.innerText = 'APK uploaded!';
                             resolve(url);
                         }).catch(reject);
                     }
@@ -788,14 +572,12 @@
         async function uploadAndSaveData() {
             syncFeatureValues();
             syncFaqValues();
-
             const saveBtn = document.getElementById('saveBtn');
             saveBtn.classList.add('loading');
-            saveBtn.innerText = "Publishing Changes...";
+            saveBtn.innerText = "Publishing...";
 
             try {
                 let targetApkUrl = document.getElementById('apkUrlInput').value.trim() || existingApkUrl;
-
                 const apkFileInput = document.getElementById('apkFile');
                 if(apkFileInput && apkFileInput.files && apkFileInput.files[0]) {
                     targetApkUrl = await uploadApkToStorage(apkFileInput.files[0]);
@@ -840,23 +622,21 @@
 
                 const screenFiles = document.getElementById('screenFiles').files;
                 if(screenFiles.length > 0) {
-                    let base64Screens = [];
-                    for(let file of screenFiles) base64Screens.push(await compressImage(file, 900, 0.75));
-                    updatePayload.screenshots = base64Screens;
+                    let sArr = []; for(let f of screenFiles) sArr.push(await compressImage(f, 900, 0.75));
+                    updatePayload.screenshots = sArr;
                 }
 
                 const proofFiles = document.getElementById('proofFiles').files;
                 if(proofFiles.length > 0) {
-                    let base64Proofs = [];
-                    for(let file of proofFiles) base64Proofs.push(await compressImage(file, 800, 0.7));
-                    updatePayload.proofImages = base64Proofs;
+                    let pArr = []; for(let f of proofFiles) pArr.push(await compressImage(f, 800, 0.7));
+                    updatePayload.proofImages = pArr;
                 }
 
                 await dbRef.update(updatePayload);
-                logAction(`Published updates for: ${updatePayload.appTitle || 'App'}`);
-                showToast("All changes published live successfully!");
+                logAction("Published all configuration changes");
+                showToast("Published successfully!");
             } catch(err) {
-                showToast("Error: " + err.message, true);
+                showToast("Error: " + (err.message || err), true);
             } finally {
                 saveBtn.classList.remove('loading');
                 saveBtn.innerHTML = `<i class="bi bi-cloud-upload-fill"></i> Save &amp; Publish All Changes`;
@@ -864,31 +644,24 @@
         }
 
         function downloadJSONBackup() {
-            rootDbRef.once('value').then((snapshot) => {
-                const data = snapshot.val();
-                const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `Backup_${new Date().toISOString().slice(0,10)}.json`;
+            rootDbRef.once('value').then((snap) => {
+                const blob = new Blob([JSON.stringify(snap.val(), null, 2)], { type: "application/json" });
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+                a.download = `Tournament_Backup_${new Date().toISOString().slice(0,10)}.json`;
                 document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                logAction("Exported JSON backup");
-                showToast("Backup exported successfully!");
+                logAction("Exported JSON backup"); showToast("Backup downloaded!");
             });
         }
 
         function restoreJSONBackup() {
             const fileInput = document.getElementById('jsonRestoreFile');
-            if(!fileInput || !fileInput.files[0]) { showToast("Select a JSON backup file!", true); return; }
-            if(!confirm("Warning: This will overwrite the entire database! Continue?")) return;
-
+            if(!fileInput || !fileInput.files[0]) { showToast("Select a JSON file first!", true); return; }
+            if(!confirm("Overwrite database with this backup?")) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
                     rootDbRef.set(JSON.parse(e.target.result)).then(() => {
-                        logAction("Restored database from JSON");
-                        showToast("Database restored successfully!");
+                        logAction("Restored database"); showToast("Restored successfully!");
                         setTimeout(() => location.reload(), 1500);
                     });
                 } catch(err) { showToast("Invalid JSON file!", true); }
